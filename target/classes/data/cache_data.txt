@@ -1,0 +1,11 @@
+KEY,VALUE
+user:1,John Doe
+user:2,Jane Smith
+INVALID_NO_COMMA
+product:1,Laptop Pro 15
+product:2,Wireless Mouse
+,EmptyKeyValue
+user:3,
+:invalid_empty_key
+session:abc123,token_xyz_789_secure
+config:timeout,5000

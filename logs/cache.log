@@ -1,0 +1,168 @@
+2026-05-24 21:59:42.669 [INFO ] [com.cache.app.CacheApplication] === Initializing Multi-Level Cache System ===
+2026-05-24 21:59:42.687 [INFO ] [com.cache.app.CacheApplication] Reading cache configuration from file...
+2026-05-24 21:59:42.694 [INFO ] [com.cache.reader.CacheConfigReader] Loaded config: CacheConfig{level=1, strategyType='LRU', capacity=100, ttlSeconds=300}
+2026-05-24 21:59:42.704 [INFO ] [com.cache.reader.CacheConfigReader] Loaded config: CacheConfig{level=2, strategyType='LFU', capacity=500, ttlSeconds=600}
+2026-05-24 21:59:42.705 [INFO ] [com.cache.reader.CacheConfigReader] Loaded config: CacheConfig{level=3, strategyType='TTL', capacity=1000, ttlSeconds=3600}
+2026-05-24 21:59:42.705 [WARN ] [com.cache.reader.CacheConfigReader] Skipping invalid config line (wrong column count): 'INVALID_LINE_NO_COMMAS'
+2026-05-24 21:59:42.707 [WARN ] [com.cache.reader.CacheConfigReader] Skipping invalid config line ('4,UNKNOWN_STRATEGY,200,100') reason: Invalid cache level: 4. Must be one of [1, 2, 3]
+2026-05-24 21:59:42.708 [WARN ] [com.cache.reader.CacheConfigReader] Skipping invalid config line ('1,LRU,-50,300') reason: Capacity must be >= 1, got: -50
+2026-05-24 21:59:42.708 [WARN ] [com.cache.reader.CacheConfigReader] Skipping invalid config line (number format error): ',LRU,100,300'
+2026-05-24 21:59:42.708 [WARN ] [com.cache.reader.CacheConfigReader] Skipping invalid config line ('1,,100,300') reason: Strategy type must not be blank
+2026-05-24 21:59:42.708 [WARN ] [com.cache.reader.CacheConfigReader] Skipping invalid config line (number format error): '1,LRU,abc,300'
+2026-05-24 21:59:42.710 [WARN ] [com.cache.reader.CacheConfigReader] Skipping invalid config line ('1,LRU,100,-1') reason: TTL must be >= 0, got: -1
+2026-05-24 21:59:42.711 [INFO ] [com.cache.app.CacheApplication] Loaded 3 valid cache configs
+2026-05-24 21:59:42.714 [DEBUG] [c.c.o.CacheInvalidationNotifier] Observer subscribed: CacheLevelHandler
+2026-05-24 21:59:42.715 [DEBUG] [c.c.o.CacheInvalidationNotifier] Observer subscribed: CacheLevelHandler
+2026-05-24 21:59:42.717 [DEBUG] [c.c.o.CacheInvalidationNotifier] Observer subscribed: CacheLevelHandler
+2026-05-24 21:59:42.717 [INFO ] [com.cache.chain.CacheChain] Cache chain assembled with 3 handlers
+2026-05-24 21:59:42.720 [INFO ] [com.cache.app.CacheApplication] === Cache System Ready ===
+2026-05-24 21:59:42.721 [INFO ] [com.cache.app.CacheApplication] === Loading Initial Data from File ===
+2026-05-24 21:59:42.727 [INFO ] [com.cache.reader.CacheDataReader] Loaded entry: key='user:1' value='John Doe'
+2026-05-24 21:59:42.727 [INFO ] [com.cache.reader.CacheDataReader] Loaded entry: key='user:2' value='Jane Smith'
+2026-05-24 21:59:42.728 [WARN ] [com.cache.reader.CacheDataReader] Skipping invalid data line (no comma): 'INVALID_NO_COMMA'
+2026-05-24 21:59:42.728 [INFO ] [com.cache.reader.CacheDataReader] Loaded entry: key='product:1' value='Laptop Pro 15'
+2026-05-24 21:59:42.728 [INFO ] [com.cache.reader.CacheDataReader] Loaded entry: key='product:2' value='Wireless Mouse'
+2026-05-24 21:59:42.728 [WARN ] [com.cache.reader.CacheDataReader] Skipping invalid data line (validation failed): ',EmptyKeyValue'
+2026-05-24 21:59:42.728 [WARN ] [com.cache.reader.CacheDataReader] Skipping invalid data line (validation failed): 'user:3,'
+2026-05-24 21:59:42.728 [WARN ] [com.cache.reader.CacheDataReader] Skipping invalid data line (no comma): ':invalid_empty_key'
+2026-05-24 21:59:42.728 [INFO ] [com.cache.reader.CacheDataReader] Loaded entry: key='session:abc123' value='token_xyz_789_secure'
+2026-05-24 21:59:42.728 [INFO ] [com.cache.reader.CacheDataReader] Loaded entry: key='config:timeout' value='5000'
+2026-05-24 21:59:42.731 [INFO ] [c.cache.decorator.LoggingDecorator] >>> PUT key='user:1' value='H4sIAAAAAAAA//PKz8hTcMlPBQDGEThqCAAAAA=='
+2026-05-24 21:59:42.731 [DEBUG] [com.cache.chain.CacheChain] Chain PUT key='user:1' value='H4sIAAAAAAAA//PKz8hTcMlPBQDGEThqCAAAAA=='
+2026-05-24 21:59:42.732 [DEBUG] [com.cache.cache.CacheLevel] [L1] PUT  key='user:1' value='H4sIAAAAAAAA//PKz8hTcMlPBQDGEThqCAAAAA=='
+2026-05-24 21:59:42.732 [DEBUG] [com.cache.cache.CacheLevel] [L2] PUT  key='user:1' value='H4sIAAAAAAAA//PKz8hTcMlPBQDGEThqCAAAAA=='
+2026-05-24 21:59:42.732 [DEBUG] [com.cache.cache.CacheLevel] [L3] PUT  key='user:1' value='H4sIAAAAAAAA//PKz8hTcMlPBQDGEThqCAAAAA=='
+2026-05-24 21:59:42.733 [INFO ] [c.cache.decorator.LoggingDecorator] <<< PUT key='user:1' done
+2026-05-24 21:59:42.733 [DEBUG] [c.c.decorator.CompressionDecorator] Stored compressed value for key='user:1'
+2026-05-24 21:59:42.733 [INFO ] [c.cache.decorator.LoggingDecorator] >>> PUT key='user:2' value='H4sIAAAAAAAA//NKzEtVCM7NLMkAAPeBisMKAAAA'
+2026-05-24 21:59:42.733 [DEBUG] [com.cache.chain.CacheChain] Chain PUT key='user:2' value='H4sIAAAAAAAA//NKzEtVCM7NLMkAAPeBisMKAAAA'
+2026-05-24 21:59:42.733 [DEBUG] [com.cache.cache.CacheLevel] [L1] PUT  key='user:2' value='H4sIAAAAAAAA//NKzEtVCM7NLMkAAPeBisMKAAAA'
+2026-05-24 21:59:42.733 [DEBUG] [com.cache.cache.CacheLevel] [L2] PUT  key='user:2' value='H4sIAAAAAAAA//NKzEtVCM7NLMkAAPeBisMKAAAA'
+2026-05-24 21:59:42.733 [DEBUG] [com.cache.cache.CacheLevel] [L3] PUT  key='user:2' value='H4sIAAAAAAAA//NKzEtVCM7NLMkAAPeBisMKAAAA'
+2026-05-24 21:59:42.733 [INFO ] [c.cache.decorator.LoggingDecorator] <<< PUT key='user:2' done
+2026-05-24 21:59:42.734 [DEBUG] [c.c.decorator.CompressionDecorator] Stored compressed value for key='user:2'
+2026-05-24 21:59:42.734 [INFO ] [c.cache.decorator.LoggingDecorator] >>> PUT key='product:1' value='H4sIAAAAAAAA//NJLCjJL1AIKMpXMDQFAKEGeT4NAAAA'
+2026-05-24 21:59:42.734 [DEBUG] [com.cache.chain.CacheChain] Chain PUT key='product:1' value='H4sIAAAAAAAA//NJLCjJL1AIKMpXMDQFAKEGeT4NAAAA'
+2026-05-24 21:59:42.734 [DEBUG] [com.cache.cache.CacheLevel] [L1] PUT  key='product:1' value='H4sIAAAAAAAA//NJLCjJL1AIKMpXMDQFAKEGeT4NAAAA'
+2026-05-24 21:59:42.734 [DEBUG] [com.cache.cache.CacheLevel] [L2] PUT  key='product:1' value='H4sIAAAAAAAA//NJLCjJL1AIKMpXMDQFAKEGeT4NAAAA'
+2026-05-24 21:59:42.734 [DEBUG] [com.cache.cache.CacheLevel] [L3] PUT  key='product:1' value='H4sIAAAAAAAA//NJLCjJL1AIKMpXMDQFAKEGeT4NAAAA'
+2026-05-24 21:59:42.734 [INFO ] [c.cache.decorator.LoggingDecorator] <<< PUT key='product:1' done
+2026-05-24 21:59:42.735 [DEBUG] [c.c.decorator.CompressionDecorator] Stored compressed value for key='product:1'
+2026-05-24 21:59:42.735 [INFO ] [c.cache.decorator.LoggingDecorator] >>> PUT key='product:2' value='H4sIAAAAAAAA/wvPLErNSS0uVvDNLy1OBQAv+uN+DgAAAA=='
+2026-05-24 21:59:42.735 [DEBUG] [com.cache.chain.CacheChain] Chain PUT key='product:2' value='H4sIAAAAAAAA/wvPLErNSS0uVvDNLy1OBQAv+uN+DgAAAA=='
+2026-05-24 21:59:42.735 [DEBUG] [com.cache.cache.CacheLevel] [L1] PUT  key='product:2' value='H4sIAAAAAAAA/wvPLErNSS0uVvDNLy1OBQAv+uN+DgAAAA=='
+2026-05-24 21:59:42.735 [DEBUG] [com.cache.cache.CacheLevel] [L2] PUT  key='product:2' value='H4sIAAAAAAAA/wvPLErNSS0uVvDNLy1OBQAv+uN+DgAAAA=='
+2026-05-24 21:59:42.735 [DEBUG] [com.cache.cache.CacheLevel] [L3] PUT  key='product:2' value='H4sIAAAAAAAA/wvPLErNSS0uVvDNLy1OBQAv+uN+DgAAAA=='
+2026-05-24 21:59:42.735 [INFO ] [c.cache.decorator.LoggingDecorator] <<< PUT key='product:2' done
+2026-05-24 21:59:42.736 [DEBUG] [c.c.decorator.CompressionDecorator] Stored compressed value for key='product:2'
+2026-05-24 21:59:42.736 [INFO ] [c.cache.decorator.LoggingDecorator] >>> PUT key='session:abc123' value='H4sIAAAAAAAA/yvJz07Ni6+orIo3t7CML05NLi1KBQBtMcXuFAAAAA=='
+2026-05-24 21:59:42.736 [DEBUG] [com.cache.chain.CacheChain] Chain PUT key='session:abc123' value='H4sIAAAAAAAA/yvJz07Ni6+orIo3t7CML05NLi1KBQBtMcXuFAAAAA=='
+2026-05-24 21:59:42.736 [DEBUG] [com.cache.cache.CacheLevel] [L1] PUT  key='session:abc123' value='H4sIAAAAAAAA/yvJz07Ni6+orIo3t7CML05NLi1KBQBtMcXuFAAAAA=='
+2026-05-24 21:59:42.736 [DEBUG] [com.cache.cache.CacheLevel] [L2] PUT  key='session:abc123' value='H4sIAAAAAAAA/yvJz07Ni6+orIo3t7CML05NLi1KBQBtMcXuFAAAAA=='
+2026-05-24 21:59:42.736 [DEBUG] [com.cache.cache.CacheLevel] [L3] PUT  key='session:abc123' value='H4sIAAAAAAAA/yvJz07Ni6+orIo3t7CML05NLi1KBQBtMcXuFAAAAA=='
+2026-05-24 21:59:42.736 [INFO ] [c.cache.decorator.LoggingDecorator] <<< PUT key='session:abc123' done
+2026-05-24 21:59:42.737 [DEBUG] [c.c.decorator.CompressionDecorator] Stored compressed value for key='session:abc123'
+2026-05-24 21:59:42.737 [INFO ] [c.cache.decorator.LoggingDecorator] >>> PUT key='config:timeout' value='H4sIAAAAAAAA/zM1MDAAAEA0RTsEAAAA'
+2026-05-24 21:59:42.737 [DEBUG] [com.cache.chain.CacheChain] Chain PUT key='config:timeout' value='H4sIAAAAAAAA/zM1MDAAAEA0RTsEAAAA'
+2026-05-24 21:59:42.737 [DEBUG] [com.cache.cache.CacheLevel] [L1] PUT  key='config:timeout' value='H4sIAAAAAAAA/zM1MDAAAEA0RTsEAAAA'
+2026-05-24 21:59:42.737 [DEBUG] [com.cache.cache.CacheLevel] [L2] PUT  key='config:timeout' value='H4sIAAAAAAAA/zM1MDAAAEA0RTsEAAAA'
+2026-05-24 21:59:42.737 [DEBUG] [com.cache.cache.CacheLevel] [L3] PUT  key='config:timeout' value='H4sIAAAAAAAA/zM1MDAAAEA0RTsEAAAA'
+2026-05-24 21:59:42.737 [INFO ] [c.cache.decorator.LoggingDecorator] <<< PUT key='config:timeout' done
+2026-05-24 21:59:42.737 [DEBUG] [c.c.decorator.CompressionDecorator] Stored compressed value for key='config:timeout'
+2026-05-24 21:59:42.738 [INFO ] [com.cache.app.CacheApplication] Loaded 6 valid entries into cache
+2026-05-24 21:59:42.738 [INFO ] [com.cache.app.Main] 
+2026-05-24 21:59:42.738 [INFO ] [com.cache.app.Main] === Demo: Cache hit scenario (L1 hit after first PUT) ===
+2026-05-24 21:59:42.738 [INFO ] [c.cache.decorator.LoggingDecorator] >>> PUT key='user:1' value='H4sIAAAAAAAA//PKz8hTcMlPBQDGEThqCAAAAA=='
+2026-05-24 21:59:42.738 [DEBUG] [com.cache.chain.CacheChain] Chain PUT key='user:1' value='H4sIAAAAAAAA//PKz8hTcMlPBQDGEThqCAAAAA=='
+2026-05-24 21:59:42.738 [DEBUG] [com.cache.cache.CacheLevel] [L1] PUT  key='user:1' value='H4sIAAAAAAAA//PKz8hTcMlPBQDGEThqCAAAAA=='
+2026-05-24 21:59:42.738 [DEBUG] [com.cache.cache.CacheLevel] [L2] PUT  key='user:1' value='H4sIAAAAAAAA//PKz8hTcMlPBQDGEThqCAAAAA=='
+2026-05-24 21:59:42.740 [DEBUG] [com.cache.cache.CacheLevel] [L3] PUT  key='user:1' value='H4sIAAAAAAAA//PKz8hTcMlPBQDGEThqCAAAAA=='
+2026-05-24 21:59:42.741 [INFO ] [c.cache.decorator.LoggingDecorator] <<< PUT key='user:1' done
+2026-05-24 21:59:42.741 [DEBUG] [c.c.decorator.CompressionDecorator] Stored compressed value for key='user:1'
+2026-05-24 21:59:42.741 [INFO ] [c.cache.decorator.LoggingDecorator] >>> PUT key='user:2' value='H4sIAAAAAAAA//NKzEtVCM7NLMkAAPeBisMKAAAA'
+2026-05-24 21:59:42.741 [DEBUG] [com.cache.chain.CacheChain] Chain PUT key='user:2' value='H4sIAAAAAAAA//NKzEtVCM7NLMkAAPeBisMKAAAA'
+2026-05-24 21:59:42.741 [DEBUG] [com.cache.cache.CacheLevel] [L1] PUT  key='user:2' value='H4sIAAAAAAAA//NKzEtVCM7NLMkAAPeBisMKAAAA'
+2026-05-24 21:59:42.741 [DEBUG] [com.cache.cache.CacheLevel] [L2] PUT  key='user:2' value='H4sIAAAAAAAA//NKzEtVCM7NLMkAAPeBisMKAAAA'
+2026-05-24 21:59:42.742 [DEBUG] [com.cache.cache.CacheLevel] [L3] PUT  key='user:2' value='H4sIAAAAAAAA//NKzEtVCM7NLMkAAPeBisMKAAAA'
+2026-05-24 21:59:42.742 [INFO ] [c.cache.decorator.LoggingDecorator] <<< PUT key='user:2' done
+2026-05-24 21:59:42.742 [DEBUG] [c.c.decorator.CompressionDecorator] Stored compressed value for key='user:2'
+2026-05-24 21:59:42.742 [INFO ] [c.cache.decorator.LoggingDecorator] >>> GET key='user:1'
+2026-05-24 21:59:42.742 [DEBUG] [com.cache.chain.CacheChain] Chain GET key='user:1'
+2026-05-24 21:59:42.742 [DEBUG] [com.cache.cache.CacheLevel] [L1] HIT  key='user:1'
+2026-05-24 21:59:42.743 [INFO ] [c.cache.decorator.LoggingDecorator] <<< GET key='user:1' => found in 0ms
+2026-05-24 21:59:42.745 [INFO ] [com.cache.app.Main] GET user:1 => John Doe
+2026-05-24 21:59:42.746 [INFO ] [c.cache.decorator.LoggingDecorator] >>> GET key='user:1'
+2026-05-24 21:59:42.746 [DEBUG] [com.cache.chain.CacheChain] Chain GET key='user:1'
+2026-05-24 21:59:42.746 [DEBUG] [com.cache.cache.CacheLevel] [L1] HIT  key='user:1'
+2026-05-24 21:59:42.746 [INFO ] [c.cache.decorator.LoggingDecorator] <<< GET key='user:1' => found in 0ms
+2026-05-24 21:59:42.746 [INFO ] [com.cache.app.Main] GET user:1 again => John Doe
+2026-05-24 21:59:42.746 [INFO ] [com.cache.app.Main] 
+2026-05-24 21:59:42.746 [INFO ] [com.cache.app.Main] === Demo: Cache miss scenario ===
+2026-05-24 21:59:42.746 [INFO ] [c.cache.decorator.LoggingDecorator] >>> GET key='nonexistent:key'
+2026-05-24 21:59:42.746 [DEBUG] [com.cache.chain.CacheChain] Chain GET key='nonexistent:key'
+2026-05-24 21:59:42.746 [DEBUG] [com.cache.cache.CacheLevel] [L1] MISS key='nonexistent:key'
+2026-05-24 21:59:42.747 [DEBUG] [com.cache.cache.CacheLevel] [L2] MISS key='nonexistent:key'
+2026-05-24 21:59:42.747 [DEBUG] [com.cache.cache.CacheLevel] [L3] MISS key='nonexistent:key'
+2026-05-24 21:59:42.748 [INFO ] [c.cache.decorator.LoggingDecorator] <<< GET key='nonexistent:key' => not found in 2ms
+2026-05-24 21:59:42.748 [INFO ] [com.cache.app.Main] GET nonexistent:key => NOT FOUND
+2026-05-24 21:59:42.748 [INFO ] [com.cache.app.Main] 
+2026-05-24 21:59:42.748 [INFO ] [com.cache.app.Main] === Demo: Invalidation via Observer pattern ===
+2026-05-24 21:59:42.748 [INFO ] [c.cache.decorator.LoggingDecorator] >>> PUT key='session:abc' value='H4sIAAAAAAAA/yvJz07Niy9OTS5KLYk3NDIGADCYU5UQAAAA'
+2026-05-24 21:59:42.748 [DEBUG] [com.cache.chain.CacheChain] Chain PUT key='session:abc' value='H4sIAAAAAAAA/yvJz07Niy9OTS5KLYk3NDIGADCYU5UQAAAA'
+2026-05-24 21:59:42.748 [DEBUG] [com.cache.cache.CacheLevel] [L1] PUT  key='session:abc' value='H4sIAAAAAAAA/yvJz07Niy9OTS5KLYk3NDIGADCYU5UQAAAA'
+2026-05-24 21:59:42.748 [DEBUG] [com.cache.cache.CacheLevel] [L2] PUT  key='session:abc' value='H4sIAAAAAAAA/yvJz07Niy9OTS5KLYk3NDIGADCYU5UQAAAA'
+2026-05-24 21:59:42.748 [DEBUG] [com.cache.cache.CacheLevel] [L3] PUT  key='session:abc' value='H4sIAAAAAAAA/yvJz07Niy9OTS5KLYk3NDIGADCYU5UQAAAA'
+2026-05-24 21:59:42.748 [INFO ] [c.cache.decorator.LoggingDecorator] <<< PUT key='session:abc' done
+2026-05-24 21:59:42.748 [DEBUG] [c.c.decorator.CompressionDecorator] Stored compressed value for key='session:abc'
+2026-05-24 21:59:42.748 [INFO ] [c.cache.decorator.LoggingDecorator] >>> GET key='session:abc'
+2026-05-24 21:59:42.749 [DEBUG] [com.cache.chain.CacheChain] Chain GET key='session:abc'
+2026-05-24 21:59:42.749 [DEBUG] [com.cache.cache.CacheLevel] [L1] HIT  key='session:abc'
+2026-05-24 21:59:42.749 [INFO ] [c.cache.decorator.LoggingDecorator] <<< GET key='session:abc' => found in 0ms
+2026-05-24 21:59:42.749 [INFO ] [com.cache.app.Main] Before invalidate => token_secret_123
+2026-05-24 21:59:42.749 [INFO ] [c.cache.decorator.LoggingDecorator] >>> INVALIDATE key='session:abc'
+2026-05-24 21:59:42.749 [INFO ] [com.cache.chain.CacheChain] Chain INVALIDATE key='session:abc'
+2026-05-24 21:59:42.750 [INFO ] [c.c.o.CacheInvalidationNotifier] Broadcasting invalidation event for key: 'session:abc'  to 3 observers
+2026-05-24 21:59:42.750 [DEBUG] [com.cache.cache.CacheLevel] [L1] DEL  key='session:abc'
+2026-05-24 21:59:42.750 [DEBUG] [com.cache.cache.CacheLevel] [L2] DEL  key='session:abc'
+2026-05-24 21:59:42.750 [DEBUG] [com.cache.cache.CacheLevel] [L3] DEL  key='session:abc'
+2026-05-24 21:59:42.750 [INFO ] [c.cache.decorator.LoggingDecorator] <<< INVALIDATE key='session:abc' done
+2026-05-24 21:59:42.750 [INFO ] [c.cache.decorator.LoggingDecorator] >>> GET key='session:abc'
+2026-05-24 21:59:42.750 [DEBUG] [com.cache.chain.CacheChain] Chain GET key='session:abc'
+2026-05-24 21:59:42.751 [DEBUG] [com.cache.cache.CacheLevel] [L1] MISS key='session:abc'
+2026-05-24 21:59:42.751 [DEBUG] [com.cache.cache.CacheLevel] [L2] MISS key='session:abc'
+2026-05-24 21:59:42.751 [DEBUG] [com.cache.cache.CacheLevel] [L3] MISS key='session:abc'
+2026-05-24 21:59:42.751 [INFO ] [c.cache.decorator.LoggingDecorator] <<< GET key='session:abc' => not found in 1ms
+2026-05-24 21:59:42.751 [INFO ] [com.cache.app.Main] After invalidate  => NOT FOUND
+2026-05-24 21:59:42.751 [INFO ] [com.cache.app.Main] 
+2026-05-24 21:59:42.751 [INFO ] [com.cache.app.Main] === Demo: Multiple GETs to show LRU / LFU behavior ===
+2026-05-24 21:59:42.751 [INFO ] [c.cache.decorator.LoggingDecorator] >>> GET key='user:2'
+2026-05-24 21:59:42.751 [DEBUG] [com.cache.chain.CacheChain] Chain GET key='user:2'
+2026-05-24 21:59:42.751 [DEBUG] [com.cache.cache.CacheLevel] [L1] HIT  key='user:2'
+2026-05-24 21:59:42.751 [INFO ] [c.cache.decorator.LoggingDecorator] <<< GET key='user:2' => found in 0ms
+2026-05-24 21:59:42.751 [INFO ] [c.cache.decorator.LoggingDecorator] >>> GET key='user:2'
+2026-05-24 21:59:42.751 [DEBUG] [com.cache.chain.CacheChain] Chain GET key='user:2'
+2026-05-24 21:59:42.751 [DEBUG] [com.cache.cache.CacheLevel] [L1] HIT  key='user:2'
+2026-05-24 21:59:42.751 [INFO ] [c.cache.decorator.LoggingDecorator] <<< GET key='user:2' => found in 0ms
+2026-05-24 21:59:42.752 [INFO ] [c.cache.decorator.LoggingDecorator] >>> GET key='user:2'
+2026-05-24 21:59:42.752 [DEBUG] [com.cache.chain.CacheChain] Chain GET key='user:2'
+2026-05-24 21:59:42.752 [DEBUG] [com.cache.cache.CacheLevel] [L1] HIT  key='user:2'
+2026-05-24 21:59:42.752 [INFO ] [c.cache.decorator.LoggingDecorator] <<< GET key='user:2' => found in 0ms
+2026-05-24 21:59:42.752 [INFO ] [c.cache.decorator.LoggingDecorator] >>> GET key='user:2'
+2026-05-24 21:59:42.752 [DEBUG] [com.cache.chain.CacheChain] Chain GET key='user:2'
+2026-05-24 21:59:42.752 [DEBUG] [com.cache.cache.CacheLevel] [L1] HIT  key='user:2'
+2026-05-24 21:59:42.752 [INFO ] [c.cache.decorator.LoggingDecorator] <<< GET key='user:2' => found in 0ms
+2026-05-24 21:59:42.752 [INFO ] [c.cache.decorator.LoggingDecorator] >>> GET key='user:2'
+2026-05-24 21:59:42.752 [DEBUG] [com.cache.chain.CacheChain] Chain GET key='user:2'
+2026-05-24 21:59:42.752 [DEBUG] [com.cache.cache.CacheLevel] [L1] HIT  key='user:2'
+2026-05-24 21:59:42.752 [INFO ] [c.cache.decorator.LoggingDecorator] <<< GET key='user:2' => found in 0ms
+2026-05-24 21:59:42.752 [INFO ] [c.cache.decorator.LoggingDecorator] >>> GET key='user:1'
+2026-05-24 21:59:42.753 [DEBUG] [com.cache.chain.CacheChain] Chain GET key='user:1'
+2026-05-24 21:59:42.753 [DEBUG] [com.cache.cache.CacheLevel] [L1] HIT  key='user:1'
+2026-05-24 21:59:42.753 [INFO ] [c.cache.decorator.LoggingDecorator] <<< GET key='user:1' => found in 0ms
+2026-05-24 21:59:42.753 [INFO ] [c.cache.decorator.LoggingDecorator] >>> GET key='user:1'
+2026-05-24 21:59:42.753 [DEBUG] [com.cache.chain.CacheChain] Chain GET key='user:1'
+2026-05-24 21:59:42.753 [DEBUG] [com.cache.cache.CacheLevel] [L1] HIT  key='user:1'
+2026-05-24 21:59:42.753 [INFO ] [c.cache.decorator.LoggingDecorator] <<< GET key='user:1' => found in 0ms
+2026-05-24 21:59:42.753 [INFO ] [com.cache.app.Main] 
+2026-05-24 21:59:42.753 [INFO ] [com.cache.app.CacheApplication] === Cache Performance Stats ===
+2026-05-24 21:59:42.753 [INFO ] [c.cache.decorator.MetricsDecorator] Performance report: CacheStats{hits=10, misses=2, evictions=1, totalRequests=12, hitRate=83,3%}
